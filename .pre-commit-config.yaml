@@ -1,0 +1,52 @@
+# Fast checks on staged files. Run `pre-commit autoupdate` once in stage 0 to pin current versions.
+# `pre-commit install` sets up both git hooks; hooks run at commit unless they say otherwise.
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: ["--maxkb=500"]
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: forbid-new-submodules
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff
+        args: ["--fix"]
+      - id: ruff-format
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v2.4.1
+    hooks:
+      - id: mypy
+        args: ["--strict"]
+        files: ^(app|scripts)/
+        additional_dependencies: ["pytest>=8", "types-PyYAML"]
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.0
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: no-env-files
+        name: block .env files
+        entry: ".env files must never be committed"
+        language: fail
+        files: (^|/)\.env($|\.)
+        exclude: \.env\.example$
+      - id: no-personal-files
+        name: block private files
+        entry: "private files stay out of git (private/ is for notes, data and client material)"
+        language: fail
+        files: ^private/
+      - id: no-push-to-main
+        name: block pushes to main
+        entry: uv run python scripts/block_main_push.py
+        language: system
+        stages: [pre-push]
+        pass_filenames: false
+        always_run: true

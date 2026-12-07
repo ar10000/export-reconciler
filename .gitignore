@@ -1,0 +1,19 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+node_modules/
+.next/
+supabase/.temp/
+supabase/.branches/
+backups/
+
+# Notes, real data and client material never enter git
+private/
+
+# macOS
+.DS_Store

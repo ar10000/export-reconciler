@@ -1,0 +1,37 @@
+# Rules other code depends on. Each names its code and its tests (docs/rules/README.md).
+- id: REP-01
+  rule: Nothing is pushed to main; work goes through a branch and a pull request.
+  stage: 0
+  code: scripts/block_main_push.py::blocked_reason
+  tests:
+    - scripts/tests/test_block_main_push.py::test_main_is_blocked
+    - scripts/tests/test_block_main_push.py::test_unknown_target_is_blocked
+    - scripts/tests/test_block_main_push.py::test_real_push_to_main_is_blocked
+- id: REP-02
+  rule: Files in private/ and .env files are never committed.
+  stage: 0
+  code: .pre-commit-config.yaml
+  tests:
+    - scripts/tests/test_personal_guard.py::test_personal_file_is_ignored
+    - scripts/tests/test_personal_guard.py::test_force_added_personal_file_is_blocked
+    - scripts/tests/test_personal_guard.py::test_public_files_commit
+- id: AUD-01
+  rule: Every insert, update and delete on every table is written to audit_log by a trigger.
+  stage: 0
+  code: supabase/migrations/20260101000000_audit_log.sql
+  tests:
+    - supabase/tests/audit_every_table.test.sql
+    - supabase/tests/audit_append_only.test.sql
+- id: AUD-02
+  rule: audit_log rejects updates, deletes and truncates.
+  stage: 0
+  code: supabase/migrations/20260101000000_audit_log.sql
+  tests:
+    - supabase/tests/audit_append_only.test.sql
+- id: APP-01
+  rule: Example. Amounts are stored and summed exactly; rounding happens only for display or export.
+  stage: 0
+  code: app/money.py::for_display
+  tests:
+    - app/tests/test_money.py::test_rounding_happens_only_at_display
+    - app/tests/test_money.py::test_empty_list_totals_zero

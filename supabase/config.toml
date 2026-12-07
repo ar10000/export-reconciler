@@ -1,0 +1,25 @@
+# Local Supabase (CLI). Only what the project needs; the CLI fills in defaults for the rest.
+# Never point this at the hosted project.
+project_id = "new-project"  # rename
+
+[db]
+port = 54322
+# Must match the hosted EU project's Postgres major version (read it from the dashboard).
+# Re-check whenever the hosted project is upgraded.
+major_version = 17  # set to the hosted project's version before the first migration
+
+[db.seed]
+enabled = false
+
+# Not used before stage 2; off so local start and CI are faster.
+[realtime]
+enabled = false
+
+[storage]
+enabled = false
+
+[studio]
+enabled = false
+
+[local_smtp]
+enabled = false
