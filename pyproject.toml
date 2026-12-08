@@ -1,5 +1,6 @@
 [project]
-name = "new-project"  # rename
+name = "export-reconciler"
+description = "Reconciles a CRM, a payment processor and a bank statement, and explains every difference."
 version = "0.0.1"
 requires-python = ">=3.12"
 dependencies = []
@@ -39,4 +40,4 @@ testpaths = ["app", "scripts"]
 [tool.repo_checks]
 # The stage being built. Moving to the next stage fails the rules check until every rule
 # of this stage names its code and tests (scripts/check_rules.py).
-current_stage = 0
+current_stage = 1
