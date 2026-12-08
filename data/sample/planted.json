@@ -1,0 +1,50 @@
+[
+ {
+  "reason": "amount_differs",
+  "ref": "ch_0764"
+ },
+ {
+  "reason": "amount_differs",
+  "ref": "ch_0596"
+ },
+ {
+  "reason": "missing_in_crm",
+  "ref": "ch_0959"
+ },
+ {
+  "reason": "missing_in_crm",
+  "ref": "ch_0131"
+ },
+ {
+  "reason": "missing_in_processor",
+  "ref": "R0220"
+ },
+ {
+  "reason": "missing_in_processor",
+  "ref": "R0533"
+ },
+ {
+  "reason": "duplicate_in_crm",
+  "ref": "R9001"
+ },
+ {
+  "reason": "other_month",
+  "ref": "ch_late"
+ },
+ {
+  "reason": "refunded_still_counted",
+  "ref": "R0469"
+ },
+ {
+  "reason": "payout_missing_in_bank",
+  "ref": "po_0914"
+ },
+ {
+  "reason": "payout_amount_differs",
+  "ref": "po_0920"
+ },
+ {
+  "reason": "unknown_bank_line",
+  "ref": "bank line 28"
+ }
+]
