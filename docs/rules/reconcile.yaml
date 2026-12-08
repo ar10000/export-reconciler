@@ -4,11 +4,18 @@
     Every difference between the exports has a named reason, and the bridge from one total
     to the other closes to the cent. If any amount is unexplained, the run fails.
   stage: 1
+  code: app/reconcile.py::Bridge::closes
+  tests:
+    - app/tests/test_reconcile.py::test_each_crm_processor_difference_is_named_and_the_bridge_closes
+    - app/tests/test_reconcile.py::test_each_payout_difference_is_named_and_the_bridge_closes
+    - app/tests/test_reconcile.py::test_a_bridge_with_an_unexplained_cent_does_not_close
+    - app/tests/test_reconcile.py::test_empty_exports_give_a_closed_bridge_of_zero
 - id: REC-02
   rule: >-
     A file loads completely or is refused with every problem listed by line. Empty files,
-    missing columns, blank or malformed amounts and dates, other currencies, timestamps
-    without a timezone and processor rows whose net is not gross minus fee are refused.
+    missing columns, blank or malformed amounts and dates, CRM amounts that are not positive,
+    other currencies, timestamps without a timezone and processor rows whose net is not gross
+    minus fee are refused.
   stage: 0
   code: app/load.py::read_rows
   tests:
@@ -16,6 +23,7 @@
     - app/tests/test_load.py::test_every_problem_is_reported_not_just_the_first
     - app/tests/test_load.py::test_processor_rows_that_cannot_be_true_are_refused
     - app/tests/test_load.py::test_repeated_ids_are_refused
+    - app/tests/test_load.py::test_crm_refund_or_zero_line_is_refused
 - id: REC-03
   rule: >-
     Amounts are parsed in the number format their export declares, never guessed, kept as
