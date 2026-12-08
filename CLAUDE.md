@@ -1,6 +1,9 @@
 # Instructions for Claude Code
 
-<!-- Fill in: what this project is, who uses it, and the main constraint. -->
+A command-line tool that reconciles a CRM export, a payment processor export and a bank
+statement for one month, and explains every difference. Used by whoever closes the month at a
+small organisation. Main constraint: every euro is explained to the cent, or the run fails.
+All data in this repo is synthetic.
 
 ## How you work in this repo
 1. **Plan first.** Propose a plan (files, tables, tests, order) and wait for approval before writing code.
@@ -11,12 +14,11 @@
 6. **Ask when unsure.** If the docs and the code disagree, stop and ask.
 
 ## Stack and layout
-<!-- Fill in. Default: Python 3.12 with uv; Supabase (Postgres) for data; local development uses the Supabase CLI, never the hosted project. -->
+Python 3.12 with uv, standard library only (docs/adr/0001-stack.md). No database.
 
 ```
 app/                  the code (split into modules listed in scripts/check_architecture.py)
 scripts/              repo checks: rules, structure, the push guard
-supabase/migrations/  numbered SQL migrations; never edit one that has been applied
 docs/adr/             decision records
 docs/rules/           rules other code depends on, each with its code and tests
 private/              notes, real data, client material; never committed
@@ -25,7 +27,6 @@ private/              notes, real data, client material; never committed
 ## Rules
 - **Empty-data tests.** Every guard and check gets a test on empty input. A check that passes on no data is the most dangerous kind.
 - **Break it on purpose.** For a rule other code depends on, break it once and confirm a test fails.
-- **Audit by trigger.** If the project has a database, every table gets the audit trigger; `audit_log` rejects updates and deletes.
 - **Money.** Round at the display or export boundary, never in storage.
 - **Secrets and privacy.** Never open, print or commit `.env` files or secrets. Never name clients in public work. Never invent metrics.
 - **Ask first** before anything that costs money, sends messages or touches production.
