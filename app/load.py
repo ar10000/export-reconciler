@@ -192,6 +192,9 @@ def _crm(line: int, row: Row, fmt: Format) -> CrmPayment:
         f.text("processor_ref"),
     )
     f.currency()
+    amount_parsed = not any(p.startswith("amount") for p in f.problems)
+    if amount_parsed and payment.amount <= 0:
+        f.problems.append("amount must be positive; the CRM export lists payments only")
     f.done()
     return payment
 

@@ -109,3 +109,11 @@ def test_repeated_ids_are_refused(tmp_path: Path) -> None:
 def test_same_processor_ref_twice_in_crm_loads_because_it_is_a_finding(tmp_path: Path) -> None:
     rows = 'R1,01/09/2026,"5,00",EUR,Ana,ch_1\nR2,01/09/2026,"5,00",EUR,Ana,ch_1\n'
     assert len(load_crm(write(tmp_path, "crm.csv", CRM_HEADER + rows))) == 2
+
+
+def test_crm_refund_or_zero_line_is_refused(tmp_path: Path) -> None:
+    rows = 'R1,01/09/2026,"-5,00",EUR,Ana,ch_1\nR2,01/09/2026,"0,00",EUR,Bo,ch_2\n'
+    with pytest.raises(LoadError) as refused:
+        load_crm(write(tmp_path, "crm.csv", CRM_HEADER + rows))
+    assert len(refused.value.problems) == 2
+    assert all("must be positive" in p for p in refused.value.problems)
